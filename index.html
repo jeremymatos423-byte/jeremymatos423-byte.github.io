@@ -112,7 +112,7 @@ details.ex ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
 <section class="view" id="v-library">
   <div class="sec"><h3>Exercise library</h3><span class="muted small" id="libcount"></span></div>
   <input class="search" id="q" placeholder="Search exercises" aria-label="Search exercises">
-  <p class="muted small" style="margin:0 0 12px">Form videos play from YouTube, made by the trainers who posted them.</p>
+  <p class="muted small" style="margin:0 0 12px">Form videos play muted on a loop from YouTube, made by the trainers who posted them. Tap the speaker for sound.</p>
   <div class="list" id="lib"></div>
 </section>
 
@@ -175,7 +175,7 @@ nav.tabs svg{width:24px;height:24px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const VID={"gsq": "6mf0oa2GGUc", "rdl": "hQgFixeXdZo", "rlunge": "-HjB2x75haE", "bss": "YFLHDXeekVc", "hthrust": "BbC60C78ARU", "gbridge": "KI6fjDqGZh4", "kback": "VSgMyiOu0uE", "abd": "4qr26RNU3EQ", "stepup": "9ZknEYboBOQ", "bsquat": "_vNjV8teHW0", "dl": "8np3vKDBJfc", "bench": "rT7DgCr-3pg", "dbbench": "sTYWWaunX8o", "incdb": "sh5ZsRpEZCw", "pushup": "mECzqUIDWfU", "ohp": "ZXpdJOLNoWw", "dbohp": "WKEl69bIGus", "latr": "XPPfnSEATJA", "row": "FWJR5Ve8bnQ", "dbrow": "ZRSGpBUVcNw", "latpd": "SALxEARiMkw", "pullup": "wKYxDHAWmnY", "facepull": "eTCBSFlCJ_s", "curl": "ykJmrZ5v0Oo", "hcurl": "zC3nLlEvin4", "tri": "-Vyt2QdsR7E", "dips": "WVeZDBhZwLA", "plank": "mH5Sfb_KTGg", "dbug": "bxn9FBrt4-A", "sideplank": "7Zat7RFY52Y", "rtwist": "nhFynCkYtD4", "legr": "SuIxXbKnwx4", "mclimb": "gW-q50V6Z_0", "kbs": "yHxcTn1UeAc", "burpee": "wGvBfVeCNko", "jjack": "7L-5wpilwv4", "wgs": "-CiWQ2IvY34", "armc": "hne3nHGXPRM", "bwsq": "ZLJBfYF_oO0"};
+const VID={"gsq": "-utXQMqTuVA", "rdl": "KN5vN3JskqI", "rlunge": "-HjB2x75haE", "bss": "_ggvauveEuk", "hthrust": "N4JVnHFOq50", "gbridge": "KI6fjDqGZh4", "kback": "VSgMyiOu0uE", "abd": "4qr26RNU3EQ", "stepup": "9ZknEYboBOQ", "bsquat": "2bU_MX0S76Q", "dl": "4i6RTcFhrKc", "bench": "rT7DgCr-3pg", "dbbench": "J-gWN5hYwRU", "incdb": "sh5ZsRpEZCw", "pushup": "mECzqUIDWfU", "ohp": "a81SaIpjGlA", "dbohp": "WKEl69bIGus", "latr": "XPPfnSEATJA", "row": "l64i5zVjCu0", "dbrow": "ZRSGpBUVcNw", "latpd": "SALxEARiMkw", "pullup": "wKYxDHAWmnY", "facepull": "eTCBSFlCJ_s", "curl": "ykJmrZ5v0Oo", "hcurl": "3nqezx8BEv0", "tri": "-Vyt2QdsR7E", "dips": "WVeZDBhZwLA", "plank": "mH5Sfb_KTGg", "dbug": "bxn9FBrt4-A", "sideplank": "3VGCNAqvdUQ", "rtwist": "nhFynCkYtD4", "legr": "SuIxXbKnwx4", "mclimb": "gW-q50V6Z_0", "kbs": "yHxcTn1UeAc", "burpee": "fZx6nxKMq4E", "jjack": "7L-5wpilwv4", "wgs": "-CiWQ2IvY34", "armc": "hne3nHGXPRM", "bwsq": "ZLJBfYF_oO0"};
 const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' proper form tutorial');
 const vid=id=>`<div class="vbox"><button class="vid" data-play="${id}">▶ Watch form video</button></div>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -412,7 +412,7 @@ let confirmQuit=false;
 $('skip').onclick=()=>{if(P)advance()};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;e.preventDefault();const id=b.dataset.play,n=EX[id]?.[0]||'',v=VID[id];const box=b.parentElement;
- box.innerHTML=v?`<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?playsinline=1&rel=0&modestbranding=1" title="${esc(n)} form video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vlink" href="https://www.youtube.com/watch?v=${encodeURIComponent(v)}" target="_blank" rel="noopener">Video not playing? Open in YouTube</a>`:`<a class="vid" href="${yt(n)}" target="_blank" rel="noopener">▶ Find form videos on YouTube</a>`});
+ box.innerHTML=v?`<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(v)}&playsinline=1&rel=0&modestbranding=1" title="${esc(n)} form video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vlink" href="https://www.youtube.com/watch?v=${encodeURIComponent(v)}" target="_blank" rel="noopener">Video not playing? Open in YouTube</a>`:`<a class="vid" href="${yt(n)}" target="_blank" rel="noopener">▶ Find form videos on YouTube</a>`});
 // boot
 const boot=d=>{go(location.hash.slice(1));if(d?.P){P=d.P;$('player').classList.add('on');enter()}};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
