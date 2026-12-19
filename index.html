@@ -43,6 +43,7 @@ input{font:inherit;font-size:16px}
 <style>
 main{margin-top:-14px}
 .view{display:none}.view.on{display:block}
+.lvl{background:var(--card);border:2px solid var(--red);border-radius:20px;padding:18px;margin-bottom:14px}.lvl h3{font-size:22px;font-weight:900;margin-bottom:6px}.lvl .opts{display:grid;gap:8px;margin-top:12px}.lvl .opts button{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:400}.lvl .opts b{display:block}
 .hero{background:var(--deep);color:#fbeee9;border-radius:22px;padding:22px;position:relative;overflow:hidden}
 .hero .tag{font-size:13px;color:#ff9d8f;font-weight:600}
 .hero h2{font-size:clamp(32px,8vw,46px);font-weight:900;margin:6px 0 8px}
@@ -66,6 +67,7 @@ main{margin-top:-14px}
 <main class="wrap">
 
 <section class="view on" id="v-today">
+  <div id="lvl"></div>
   <div class="hero" id="hero"></div>
   <div class="sec"><h3>Days trained</h3><span class="muted small" id="wkcount"></span></div>
   <div class="week" id="week"></div>
@@ -128,6 +130,7 @@ textarea{width:100%;min-height:90px;font:13px monospace;border:2px solid var(--l
 <section class="view" id="v-settings">
   <div class="sec"><h3>Settings</h3></div>
   <div class="set">
+    <div class="row" style="display:block"><b>Training level and week</b><p class="muted small" style="margin:4px 0 10px">Already train? Skip ahead. Week 1 learns the moves, week 2 adds weight, week 3 adds volume with new exercises, week 4 goes heavy.</p><div id="jump" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><p class="small muted" id="jumpmsg"></p></div>
     <div class="row"><div class="t"><b>Units</b><span class="muted small">Weight shown in the logger</span></div><button class="ghost" id="units">lb</button></div>
     <div class="row"><div class="t"><b>Rest timer sound</b><span class="muted small">Beep when rest ends</span></div><button class="ghost" id="sound">On</button></div>
     <div class="row"><div class="t"><b>Add to home screen</b><span class="muted small">iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: Chrome menu, Add to Home screen.</span></div></div>
@@ -286,7 +289,7 @@ const PROGS=[
 
 // ---------- State ----------
 const KEY='forge.v1';
-const blank=()=>({prog:'build',pos:0,history:[],last:{},units:'lb',sound:true});
+const blank=()=>({level:null,prog:'build',pos:0,history:[],last:{},units:'lb',sound:true});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S={...blank(),...JSON.parse(r)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -299,6 +302,8 @@ let wo=0;const curWeek=()=>(Math.floor(S.pos/5)+wo)%4+1;
 const setsFor=(sets)=>curWeek()===3||curWeek()===4?sets+ (curWeek()===4?0:1):sets; // wk3 adds a set
 const weekNote=()=>['Learn the moves. Leave 2-3 reps in the tank.','Add weight where last week felt easy.','Volume week: one extra set on every move.','Heavy week: go heavier, 1-2 reps left in the tank.'][curWeek()-1];
 let view=null;const dayIdx=()=>view??(wo?0:S.pos%5);
+const LEVELS=[['Beginner','New to lifting or coming back. Start at week 1 and learn the moves.',0],['Some experience','You know the moves. Skip to week 2 and start adding weight.',1],['Experienced','You train regularly with solid weights. Skip to week 3.',2]];
+const setWeek=w=>{S.pos=w*5;wo=0;view=null;save();render()};
 const SWAP={"gsq": "dbsplit", "rdl": "sldl", "rlunge": "wlunge", "bss": "sidesq", "hthrust": "slht", "gbridge": "frog", "kback": "donkey", "abd": "clam", "stepup": "gsq", "bsquat": "fsq", "dl": "sumo", "bench": "dbbench", "dbbench": "floor", "incdb": "dpush", "pushup": "dpush", "ohp": "dbohp", "dbohp": "arnold", "latr": "uprow", "row": "dbrow", "dbrow": "krow", "latpd": "scrow", "pullup": "latpd", "facepull": "rfly", "curl": "pcurl", "hcurl": "curl", "tri": "skull", "dips": "tri", "plank": "hollow", "dbug": "bicycle", "sideplank": "rtwist", "rtwist": "bicycle", "legr": "dbug", "mclimb": "burpee", "kbs": "burpee", "burpee": "mclimb"};
 const blockB=()=>curWeek()>=3;
 const moves=day=>{if(!blockB())return day[2];const out=[],used=new Set();for(const m of day[2]){let id=SWAP[m[0]]||m[0];if(used.has(id)||!EX[id])id=m[0];used.add(id);out.push([id,m[1],m[2]])}return out};
@@ -316,6 +321,8 @@ function streak(){
 // ---------- Tabs ----------
 const WD=['Monday','Tuesday','Wednesday','Thursday','Friday'];
 const pick=e=>{const b=e.target.closest('[data-day]');if(!b)return;const i=+b.dataset.day;view=(!wo&&i===S.pos%5)?null:i;render();$('hero').scrollIntoView({behavior:'smooth'})};
+$('lvl').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const l=+b.dataset.lv;S.level=l;setWeek(LEVELS[l][2])};
+$('jump').onclick=e=>{const b=e.target.closest('[data-wk]');if(!b)return;const w=+b.dataset.wk;const base=Math.floor(S.pos/20)*4;setWeek(base+w);$('jumpmsg').textContent='You are now on week '+(w+1)+'. Head to Today to start.'};
 $('plan').onclick=pick;$('week').onclick=e=>{wo=0;pick(e)};
 $('wkPrev').onclick=()=>{if(wo>0){wo--;view=null;render()}};$('wkNext').onclick=()=>{if(wo<3){wo++;view=null;render()}};
 const ICONS={
@@ -339,8 +346,11 @@ function render(){
    <div class="tag">${esc(p.name)} · Week ${curWeek()} · ${WD[dayIdx()]}${wo||(view!==null&&view!==S.pos%5)?' · Preview':''}</div><h2>${esc(d[0])}</h2>
    <div class="muted small" style="color:#d9c3bd">${blockB()?'Block B: new exercise variations, same muscles. ':'Block A. '}${esc(weekNote())}</div>
    <div class="meta"><span class="pill">${esc(d[1])}</span><span class="pill">~${mins} min</span><span class="pill">${d[2].length} moves</span><span class="pill">${esc(p.gear)}</span></div>
-   ${wo?`<button class="btn" id="backBtn">Back to this week</button>`:`<button class="btn" id="startBtn">${view!==null&&view!==S.pos%5?'Do this workout now':'Start workout'}</button>${view!==null&&view!==S.pos%5?'<button class="ghost" id="backBtn" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.25)">Back to today\'s workout</button>':''}`}`;
+   ${wo?`<button class="btn" id="backBtn">Back to this week</button><button class="ghost" id="skipTo" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.25)">Skip ahead and start week ${curWeek()}</button>`:`<button class="btn" id="startBtn">${view!==null&&view!==S.pos%5?'Do this workout now':'Start workout'}</button>${view!==null&&view!==S.pos%5?'<button class="ghost" id="backBtn" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.25)">Back to today\'s workout</button>':''}`}`;
   $('startBtn')&&($('startBtn').onclick=start);
+  $('lvl').innerHTML=S.level===null&&!S.history.length?`<div class="lvl"><h3>Where are you starting?</h3><p class="muted small" style="margin:0">Pick your level so you don't repeat what you already know. You can change it later in Settings.</p><div class="opts">${LEVELS.map((l,i)=>`<button data-lv="${i}"><b>${l[0]}</b><span class="muted small">${l[1]}</span></button>`).join('')}</div></div>`:'';
+  $('jump').innerHTML=[0,1,2,3].map(w=>`<button class="${Math.floor(S.pos/5)%4===w?'btn':'ghost'}" data-wk="${w}">Week ${w+1}</button>`).join('');
+  $('skipTo')&&($('skipTo').onclick=()=>setWeek(Math.floor(S.pos/5)+wo));
   $('backBtn')&&($('backBtn').onclick=()=>{view=null;wo=0;render()});
   $('wkPrev').disabled=wo===0;$('wkNext').disabled=wo>=3;
   $('planTitle').textContent=wo===0?"This week's plan":wo===1?"Next week's plan":`Plan in ${wo} weeks`;
@@ -376,7 +386,7 @@ function lib(){
   $('lib').innerHTML=items.map(([id,e])=>`<details class="ex"><summary><span>${esc(e[0])}</span><span class="chip">${esc(e[1])}</span></summary><ul>${e[2].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${vid(id)}</details>`).join('');
 }
 $('q').oninput=lib;
-$('progs').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;S.prog=b.dataset.p;S.pos=0;save();history.replaceState(null,'','#today');go('today')};
+$('progs').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;S.prog=b.dataset.p;S.pos=(S.level?LEVELS[S.level][2]:0)*5;save();history.replaceState(null,'','#today');go('today')};
 
 // ---------- Settings ----------
 $('units').onclick=()=>{S.units=S.units==='lb'?'kg':'lb';save();render()};
