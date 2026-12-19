@@ -131,6 +131,8 @@ textarea{width:100%;min-height:90px;font:13px monospace;border:2px solid var(--l
 <section class="view" id="v-settings">
   <div class="sec"><h3>Settings</h3></div>
   <div class="set">
+    <div class="row" style="display:block"><b>Your goal</b><p class="muted small" style="margin:4px 0 0">No account needed. Everything saves on this phone.</p><div class="lvpick" id="goals"></div><p class="small muted" id="goalmsg" style="margin:8px 0 0"></p></div>
+    <div class="row" style="display:block"><b>Focus areas</b><p class="muted small" style="margin:4px 0 0">Pick the muscles you always want trained. On leg days a quad, calf, hamstring or glute move gets added; on upper days chest, back, shoulders or arms; core goes on every day.</p><div class="lvpick" id="focus"></div></div>
     <div class="row" style="display:block"><b>Training level and week</b><p class="muted small" style="margin:4px 0 10px">Already train? Skip ahead. Week 1 learns the moves, week 2 adds weight, week 3 adds volume with new exercises, week 4 goes heavy.</p><div id="jump" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><p class="small muted" id="jumpmsg"></p></div>
     <div class="row"><div class="t"><b>Units</b><span class="muted small">Weight shown in the logger</span></div><button class="ghost" id="units">lb</button></div>
     <div class="row"><div class="t"><b>Rest timer sound</b><span class="muted small">Beep when rest ends</span></div><button class="ghost" id="sound">On</button></div>
@@ -184,7 +186,7 @@ nav.tabs svg{width:24px;height:24px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const VID={"gsq": "-utXQMqTuVA", "rdl": "KN5vN3JskqI", "rlunge": "-HjB2x75haE", "bss": "_ggvauveEuk", "hthrust": "N4JVnHFOq50", "gbridge": "KI6fjDqGZh4", "kback": "VSgMyiOu0uE", "abd": "4qr26RNU3EQ", "stepup": "9ZknEYboBOQ", "bsquat": "2bU_MX0S76Q", "dl": "4i6RTcFhrKc", "bench": "rT7DgCr-3pg", "dbbench": "J-gWN5hYwRU", "incdb": "sh5ZsRpEZCw", "pushup": "mECzqUIDWfU", "ohp": "a81SaIpjGlA", "dbohp": "WKEl69bIGus", "latr": "XPPfnSEATJA", "row": "l64i5zVjCu0", "dbrow": "ZRSGpBUVcNw", "latpd": "SALxEARiMkw", "pullup": "wKYxDHAWmnY", "facepull": "eTCBSFlCJ_s", "curl": "ykJmrZ5v0Oo", "hcurl": "3nqezx8BEv0", "tri": "-Vyt2QdsR7E", "dips": "WVeZDBhZwLA", "plank": "mH5Sfb_KTGg", "dbug": "bxn9FBrt4-A", "sideplank": "3VGCNAqvdUQ", "rtwist": "nhFynCkYtD4", "legr": "SuIxXbKnwx4", "mclimb": "gW-q50V6Z_0", "kbs": "yHxcTn1UeAc", "burpee": "fZx6nxKMq4E", "jjack": "7L-5wpilwv4", "wgs": "-CiWQ2IvY34", "armc": "hne3nHGXPRM", "bwsq": "ZLJBfYF_oO0", "dbsplit": "5VG4UnfA7Bk", "sldl": "IKstZgIiKQk", "wlunge": "I34ysEkPK7w", "sidesq": "Bk0WJn2W0M0", "slht": "kpkg8r7dex4", "frog": "L0nEfiTMTBI", "donkey": "SJ1Xuz9D-ZQ", "clam": "InAOx0qA9EE", "fsq": "AtKEDPNuiC0", "sumo": "fKrujxCPRKI", "floor": "T0Y3OBF1bNI", "dpush": "9yoySai9DuI", "arnold": "fFyrgCWTIaI", "uprow": "ZqRsjvdv2Gg", "rfly": "D5_zfFhfyzE", "krow": "k5BC9d6pR3A", "scrow": "EU7bOadUsNI", "pcurl": "TlbCmLfEpz4", "skull": "jO2Jl9eZpXk", "hollow": "EsnM8eBtazU", "bicycle": "VaL7XWK3MVE"};
+const VID={"gsq": "-utXQMqTuVA", "rdl": "KN5vN3JskqI", "rlunge": "-HjB2x75haE", "bss": "_ggvauveEuk", "hthrust": "N4JVnHFOq50", "gbridge": "KI6fjDqGZh4", "kback": "VSgMyiOu0uE", "abd": "4qr26RNU3EQ", "stepup": "9ZknEYboBOQ", "bsquat": "2bU_MX0S76Q", "dl": "4i6RTcFhrKc", "bench": "rT7DgCr-3pg", "dbbench": "J-gWN5hYwRU", "incdb": "sh5ZsRpEZCw", "pushup": "mECzqUIDWfU", "ohp": "a81SaIpjGlA", "dbohp": "WKEl69bIGus", "latr": "XPPfnSEATJA", "row": "l64i5zVjCu0", "dbrow": "ZRSGpBUVcNw", "latpd": "SALxEARiMkw", "pullup": "wKYxDHAWmnY", "facepull": "eTCBSFlCJ_s", "curl": "ykJmrZ5v0Oo", "hcurl": "3nqezx8BEv0", "tri": "-Vyt2QdsR7E", "dips": "WVeZDBhZwLA", "plank": "mH5Sfb_KTGg", "dbug": "bxn9FBrt4-A", "sideplank": "3VGCNAqvdUQ", "rtwist": "nhFynCkYtD4", "legr": "SuIxXbKnwx4", "mclimb": "gW-q50V6Z_0", "kbs": "yHxcTn1UeAc", "burpee": "fZx6nxKMq4E", "jjack": "7L-5wpilwv4", "wgs": "-CiWQ2IvY34", "armc": "hne3nHGXPRM", "bwsq": "ZLJBfYF_oO0", "dbsplit": "5VG4UnfA7Bk", "sldl": "IKstZgIiKQk", "wlunge": "I34ysEkPK7w", "sidesq": "Bk0WJn2W0M0", "slht": "kpkg8r7dex4", "frog": "L0nEfiTMTBI", "donkey": "SJ1Xuz9D-ZQ", "clam": "InAOx0qA9EE", "fsq": "AtKEDPNuiC0", "sumo": "fKrujxCPRKI", "floor": "T0Y3OBF1bNI", "dpush": "9yoySai9DuI", "arnold": "fFyrgCWTIaI", "uprow": "ZqRsjvdv2Gg", "rfly": "D5_zfFhfyzE", "krow": "k5BC9d6pR3A", "scrow": "EU7bOadUsNI", "pcurl": "TlbCmLfEpz4", "skull": "jO2Jl9eZpXk", "hollow": "EsnM8eBtazU", "bicycle": "VaL7XWK3MVE", "legext": "MXvSzXEBOTI", "legpress": "kXsWHng74Kw", "calf": "ndQc4mz4mBU", "scalf": "2DWOKLSQTMY", "lcurl": "SbSNUXPRkc8", "cfly": "UFASlayaWaE", "boxjump": "3INzGHuk23U", "jsq": "8Sl9h44XNJA", "ppush": "MH4gcTKQiEc"};
 const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' proper form tutorial');
 const vid=id=>`<div class="vbox"><button class="vid" data-play="${id}">▶ Watch form video</button></div>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -250,6 +252,15 @@ const EX={
  pcurl:['Preacher curl','Arms',['Arm on the pad','Curl up all the way','Squeeze at top','Slow lowering']],
  skull:['Dumbbell skull crusher','Arms',['Lie on bench, weights up','Bend elbows to lower by head','Upper arms stay still','Extend fully']],
  hollow:['Hollow hold','Core',['Lower back pressed down','Arms and legs extended','Shoulders off floor','Hold, breathe']],
+ legext:['Leg extension','Quads',['Pad on lower shins','Kick up until legs are straight','Squeeze quads 1 sec','Lower slowly']],
+ legpress:['Leg press','Quads',['Feet low and shoulder width for quads','Lower until knees near chest','Do not let lower back lift','Press without locking knees']],
+ calf:['Standing calf raise','Calves',['Balls of feet on a step','Drop heels for a full stretch','Rise up high, pause','Slow on the way down']],
+ scalf:['Seated calf raise','Calves',['Weight on top of knees','Heels drop low','Push up onto toes','Pause at top']],
+ lcurl:['Lying leg curl','Hamstrings',['Pad just above ankles','Curl heels to glutes','Hips stay down','Lower slowly']],
+ cfly:['Dumbbell chest fly','Chest',['Lie on bench, weights over chest','Slight bend in elbows','Open wide to a stretch','Hug back together']],
+ boxjump:['Box jump','Power',['Swing arms, load hips','Explode up onto box','Land soft in a squat','Step down, reset']],
+ jsq:['Jump squat','Power',['Quarter to half squat','Explode straight up','Land softly, knees out','Reset each rep']],
+ ppush:['Plyo push-up','Power',['Strong plank','Lower fast','Push hard so hands leave floor','Land soft, elbows bent']],
  bicycle:['Bicycle crunch','Core',['Hands by head, not pulling','Elbow toward opposite knee','Other leg extends','Slow and controlled']],
 
 };
@@ -259,30 +270,30 @@ const WARM=[['jjack','40s'],['wgs','40s'],['armc','30s'],['bwsq','40s']];
 // day: [title, focus, [[exId, sets, reps]]]
 const PROGS=[
  {id:'build',name:'Build',color:'#e8432e',level:'Intermediate',gear:'Dumbbells, bench',blurb:'Full-gym style strength with dumbbells. Five days, upper and lower split, steady weekly progression.',rest:75,days:[
-  ['Lower Strength','Quads and glutes',[['gsq',4,'10'],['rdl',4,'10'],['rlunge',3,'10/leg'],['hthrust',3,'12'],['plank',3,'40s']]],
-  ['Upper Push','Chest, shoulders, triceps',[['dbbench',4,'10'],['dbohp',3,'10'],['incdb',3,'12'],['latr',3,'15'],['tri',3,'12']]],
+  ['Lower Strength','Quads and glutes',[['gsq',4,'10'],['rdl',4,'10'],['rlunge',3,'10/leg'],['legext',3,'12'],['hthrust',3,'12'],['calf',3,'15'],['plank',3,'40s']]],
+  ['Upper Push','Chest, shoulders, triceps',[['dbbench',4,'10'],['dbohp',3,'10'],['incdb',3,'12'],['cfly',3,'12'],['latr',3,'15'],['tri',3,'12']]],
   ['Upper Pull','Back and biceps',[['dbrow',4,'10/arm'],['latpd',3,'12'],['facepull',3,'15'],['curl',3,'12'],['hcurl',3,'12']]],
-  ['Glutes and Hams','Posterior chain',[['hthrust',4,'10'],['bss',3,'10/leg'],['rdl',3,'12'],['kback',3,'15/leg'],['abd',3,'20']]],
+  ['Glutes and Hams','Posterior chain',[['hthrust',4,'10'],['bss',3,'10/leg'],['rdl',3,'12'],['lcurl',3,'12'],['kback',3,'15/leg'],['abd',3,'20']]],
   ['Full Body Burn','Strength plus conditioning',[['kbs',4,'15'],['stepup',3,'10/leg'],['pushup',3,'12'],['dbrow',3,'12/arm'],['mclimb',3,'40s'],['dbug',3,'10/side']]],
  ]},
  {id:'home',name:'Home Strong',color:'#f08a24',level:'Beginner',gear:'One pair of dumbbells',blurb:'Short, efficient home sessions with one set of dumbbells. Great place to start or to train on busy weeks.',rest:60,days:[
-  ['Legs and Core','Squat and hinge',[['gsq',3,'12'],['rdl',3,'12'],['gbridge',3,'15'],['dbug',3,'10/side']]],
+  ['Legs and Core','Squat and hinge',[['gsq',3,'12'],['rdl',3,'12'],['gbridge',3,'15'],['calf',3,'20'],['dbug',3,'10/side']]],
   ['Upper Body','Push and pull',[['pushup',3,'10'],['dbrow',3,'12/arm'],['dbohp',3,'10'],['curl',3,'12']]],
   ['Glute Focus','Lower body',[['rlunge',3,'10/leg'],['gbridge',3,'20'],['abd',3,'20'],['sideplank',2,'40s']]],
   ['Total Body','Everything',[['gsq',3,'12'],['pushup',3,'10'],['dbrow',3,'12/arm'],['rtwist',3,'20']]],
   ['Sweat Circuit','Conditioning',[['burpee',3,'10'],['stepup',3,'10/leg'],['mclimb',3,'30s'],['plank',3,'40s']]],
  ]},
  {id:'power',name:'Iron Power',color:'#8e1f2f',level:'Advanced',gear:'Barbell, rack, bench',blurb:'Barbell strength built on the big lifts. Lower reps, longer rest, heavier weights every week.',rest:120,days:[
-  ['Squat Day','Heavy lower',[['bsquat',5,'5'],['rdl',3,'8'],['bss',3,'8/leg'],['legr',3,'12']]],
+  ['Squat Day','Heavy lower',[['bsquat',5,'5'],['rdl',3,'8'],['bss',3,'8/leg'],['calf',4,'12'],['legr',3,'12']]],
   ['Bench Day','Heavy push',[['bench',5,'5'],['incdb',3,'8'],['dips',3,'12'],['latr',3,'15']]],
   ['Deadlift Day','Heavy pull',[['dl',5,'3'],['row',4,'8'],['pullup',3,'6'],['hcurl',3,'10']]],
   ['Press Day','Shoulders',[['ohp',5,'5'],['dbbench',3,'10'],['facepull',3,'15'],['tri',3,'12']]],
-  ['Volume Day','Accessory work',[['bsquat',3,'10'],['bench',3,'10'],['dbrow',3,'10/arm'],['plank',3,'60s']]],
+  ['Volume Day','Accessory work',[['bsquat',3,'10'],['lcurl',3,'12'],['bench',3,'10'],['dbrow',3,'10/arm'],['plank',3,'60s']]],
  ]},
  {id:'sculpt',name:'Sculpt',color:'#c2367a',level:'All levels',gear:'Dumbbells, bands',blurb:'Lower-body and glute emphasis with upper body twice a week. Higher reps, short rest, big pump.',rest:45,days:[
-  ['Glute Builder','Glutes',[['hthrust',4,'12'],['rdl',3,'12'],['kback',3,'15/leg'],['abd',3,'25']]],
+  ['Glute Builder','Glutes',[['hthrust',4,'12'],['rdl',3,'12'],['lcurl',3,'12'],['kback',3,'15/leg'],['abd',3,'25']]],
   ['Sculpted Upper','Arms and shoulders',[['dbohp',3,'12'],['latr',3,'15'],['curl',3,'12'],['tri',3,'12'],['pushup',3,'10']]],
-  ['Leg Day','Quads and glutes',[['gsq',4,'12'],['bss',3,'10/leg'],['stepup',3,'10/leg'],['gbridge',3,'20']]],
+  ['Leg Day','Quads and glutes',[['gsq',4,'12'],['bss',3,'10/leg'],['stepup',3,'10/leg'],['legext',3,'15'],['calf',3,'15'],['gbridge',3,'20']]],
   ['Back and Core','Posture',[['dbrow',3,'12/arm'],['latpd',3,'12'],['facepull',3,'15'],['dbug',3,'10/side'],['sideplank',2,'40s']]],
   ['Booty Burner','Finisher',[['hthrust',3,'15'],['rlunge',3,'12/leg'],['abd',3,'30'],['kbs',3,'15']]],
  ]},
@@ -290,7 +301,7 @@ const PROGS=[
 
 // ---------- State ----------
 const KEY='forge.v1';
-const blank=()=>({exlv:{},exn:{},level:null,prog:'build',pos:0,history:[],last:{},units:'lb',sound:true});
+const blank=()=>({goal:'general',focus:[],exlv:{},exn:{},level:null,prog:'build',pos:0,history:[],last:{},units:'lb',sound:true});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S={...blank(),...JSON.parse(r)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -311,13 +322,26 @@ const rx=(id,s,r)=>{const lv=lvOf(id),timed=/s$/.test(r);let sets=setsFor(s),rep
  if(lv===0)sets=Math.max(2,sets-1);if(lv===2)sets+=1;
  if(timed){const t=parseInt(r);reps=(lv===0?Math.max(20,t-10):lv===2?t+15:t)+'s'}
  else{const m=String(r).match(/^(\d+)(.*)$/);if(m){const n=+m[1];reps=(lv===2?Math.max(5,n-2):lv===0?n+2:n)+m[2]}}
+ {const g=goal(),mm=String(reps).match(/^(\d+)(s?)(.*)$/);if(mm&&!MUS.core.includes(id)&&!['boxjump','jsq','ppush'].includes(id)){let n=+mm[1];if(mm[2]){if(g==='endurance')n+=20}else{if(g==='strength')n=Math.max(3,n-4);if(g==='endurance')n=Math.round(n*1.5);if(g==='power')n=Math.max(3,n-3);if(g==='hyper')n=Math.min(12,Math.max(8,n))}reps=n+mm[2]+mm[3]}}
  return {sets,reps,lv}};
 const lvNote=['Light weight, perfect form. Own the movement.','Moderate weight. Last 2 reps should be hard.','Heavy. Fewer reps, more sets. Push the weight up.'];
 const setLv=(id,l)=>{S.exlv=S.exlv||{};S.exlv[id]=l;S.exn=S.exn||{};save();render()};
-const SWAP={"gsq": "dbsplit", "rdl": "sldl", "rlunge": "wlunge", "bss": "sidesq", "hthrust": "slht", "gbridge": "frog", "kback": "donkey", "abd": "clam", "stepup": "gsq", "bsquat": "fsq", "dl": "sumo", "bench": "dbbench", "dbbench": "floor", "incdb": "dpush", "pushup": "dpush", "ohp": "dbohp", "dbohp": "arnold", "latr": "uprow", "row": "dbrow", "dbrow": "krow", "latpd": "scrow", "pullup": "latpd", "facepull": "rfly", "curl": "pcurl", "hcurl": "curl", "tri": "skull", "dips": "tri", "plank": "hollow", "dbug": "bicycle", "sideplank": "rtwist", "rtwist": "bicycle", "legr": "dbug", "mclimb": "burpee", "kbs": "burpee", "burpee": "mclimb"};
+const MUS={quads:'gsq bss rlunge stepup bsquat fsq dbsplit wlunge sidesq legext legpress jsq boxjump',hams:'rdl sldl dl sumo lcurl',glutes:'hthrust slht gbridge kback abd frog donkey clam',calves:'calf scalf',chest:'bench dbbench incdb pushup floor dpush cfly ppush',back:'row dbrow latpd pullup krow scrow',shoulders:'ohp dbohp latr arnold uprow rfly facepull',arms:'curl hcurl pcurl tri dips skull',core:'plank dbug sideplank rtwist legr hollow bicycle'};
+for(const k in MUS)MUS[k]=MUS[k].split(' ');
+const FOC=[['quads','Quads',['legext','legpress'],'12'],['hams','Hamstrings',['lcurl','sldl'],'12'],['glutes','Glutes',['hthrust','slht'],'12'],['calves','Calves',['calf','scalf'],'15'],['chest','Chest',['cfly','dbbench'],'12'],['back','Back',['dbrow','latpd'],'12'],['shoulders','Shoulders',['latr','arnold'],'12'],['arms','Arms',['curl','skull'],'12'],['core','Core',['plank','hollow'],'40s']];
+const GOALS=[['general','General fitness','Balanced sets, reps and rest.'],['hyper','Build muscle (hypertrophy)','8 to 12 reps, moderate rest, chase the pump.'],['strength','Strength','Heavier, fewer reps, longer rest.'],['endurance','Endurance','More reps, short rest, keep moving.'],['power','Explosiveness','Jumps and plyos first, fast reps, full rest.']];
+const goal=()=>S.goal||'general';
+const restFor=r=>({strength:r+45,endurance:Math.min(r,30),power:Math.max(r,90),hyper:Math.max(60,Math.min(r,90))})[goal()]??r;
+const isLower=ex=>ex.some(([id])=>MUS.quads.includes(id)||MUS.hams.includes(id)||MUS.glutes.includes(id));
+const isUpper=ex=>ex.some(([id])=>['chest','back','shoulders','arms'].some(k=>MUS[k].includes(id)));
+const personalize=ex=>{const out=ex.slice(),have=new Set(out.map(e=>e[0])),lower=isLower(ex),upper=isUpper(ex),b=blockB()?1:0;
+ if(goal()==='power'){const pid=lower?(b?'boxjump':'jsq'):upper?'ppush':null;if(pid&&!have.has(pid)){out.unshift([pid,3,'5']);have.add(pid)}}
+ for(const [k,,pool,r] of FOC){if(!(S.focus||[]).includes(k))continue;const lowerK=['quads','hams','glutes','calves'].includes(k);if(k!=='core'&&(lowerK?!lower:!upper))continue;let id=pool[b];if(have.has(id))id=pool[1-b];if(have.has(id))continue;out.push([id,3,r]);have.add(id)}
+ return out};
+const SWAP={"gsq": "dbsplit", "rdl": "sldl", "rlunge": "wlunge", "bss": "sidesq", "hthrust": "slht", "gbridge": "frog", "kback": "donkey", "abd": "clam", "stepup": "gsq", "bsquat": "fsq", "dl": "sumo", "bench": "dbbench", "dbbench": "floor", "incdb": "dpush", "pushup": "dpush", "ohp": "dbohp", "dbohp": "arnold", "latr": "uprow", "row": "dbrow", "dbrow": "krow", "latpd": "scrow", "pullup": "latpd", "facepull": "rfly", "curl": "pcurl", "hcurl": "curl", "tri": "skull", "dips": "tri", "plank": "hollow", "dbug": "bicycle", "sideplank": "rtwist", "rtwist": "bicycle", "legr": "dbug", "mclimb": "burpee", "kbs": "burpee", "burpee": "mclimb", "legext": "legpress", "calf": "scalf", "jsq": "boxjump"};
 const blockB=()=>curWeek()>=3;
 const moves=day=>{if(!blockB())return day[2];const out=[],used=new Set();for(const m of day[2]){let id=SWAP[m[0]]||m[0];if(used.has(id)||!EX[id])id=m[0];used.add(id);out.push([id,m[1],m[2]])}return out};
-const today=()=>{const p=prog(),d=p.days[dayIdx()];return [d[0],d[1],moves(d)]};
+const today=()=>{const p=prog(),d=p.days[dayIdx()];return [d[0],d[1],personalize(moves(d))]};
 
 function streak(){
   const days=new Set(S.history.map(h=>dayKey(h.date)));let n=0;const d=new Date();
@@ -335,6 +359,8 @@ $('lvl').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const l=
 $('jump').onclick=e=>{const b=e.target.closest('[data-wk]');if(!b)return;const w=+b.dataset.wk;const base=Math.floor(S.pos/20)*4;setWeek(base+w);$('jumpmsg').textContent='You are now on week '+(w+1)+'. Head to Today to start.'};
 $('lineup').onclick=e=>{const b=e.target.closest('[data-cyc]');if(!b)return;const id=b.dataset.cyc;setLv(id,(lvOf(id)+1)%3)};
 $('lib').addEventListener('click',e=>{const b=e.target.closest('[data-lvset]');if(!b)return;e.preventDefault();const open=[...document.querySelectorAll('#lib details[open] [data-lvset]')].map(x=>x.dataset.lvset);setLv(b.dataset.lvset,+b.dataset.l);open.forEach(id=>{const el=document.querySelector(`#lib [data-lvset="${id}"]`);el&&el.closest('details').setAttribute('open','')})});
+$('goals').onclick=e=>{const b=e.target.closest('[data-goal]');if(!b)return;S.goal=b.dataset.goal;save();render()};
+$('focus').onclick=e=>{const b=e.target.closest('[data-foc]');if(!b)return;const f=b.dataset.foc;S.focus=S.focus||[];S.focus=S.focus.includes(f)?S.focus.filter(x=>x!==f):[...S.focus,f];save();render()};
 $('plan').onclick=pick;$('week').onclick=e=>{wo=0;pick(e)};
 $('wkPrev').onclick=()=>{if(wo>0){wo--;view=null;render()}};$('wkNext').onclick=()=>{if(wo<3){wo++;view=null;render()}};
 const ICONS={
@@ -361,6 +387,8 @@ function render(){
    ${wo?`<button class="btn" id="backBtn">Back to this week</button><button class="ghost" id="skipTo" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.25)">Skip ahead and start week ${curWeek()}</button>`:`<button class="btn" id="startBtn">${view!==null&&view!==S.pos%5?'Do this workout now':'Start workout'}</button>${view!==null&&view!==S.pos%5?'<button class="ghost" id="backBtn" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.25)">Back to today\'s workout</button>':''}`}`;
   $('startBtn')&&($('startBtn').onclick=start);
   $('lvl').innerHTML=S.level===null&&!S.history.length?`<div class="lvl"><h3>Where are you starting?</h3><p class="muted small" style="margin:0">Pick your level so you don't repeat what you already know. You can change it later in Settings.</p><div class="opts">${LEVELS.map((l,i)=>`<button data-lv="${i}"><b>${l[0]}</b><span class="muted small">${l[1]}</span></button>`).join('')}</div></div>`:'';
+  $('goals').innerHTML=GOALS.map(g=>`<button class="${goal()===g[0]?'on':''}" data-goal="${g[0]}">${g[1]}</button>`).join('');$('goalmsg').textContent=GOALS.find(g=>g[0]===goal())[2];
+  $('focus').innerHTML=FOC.map(f=>`<button class="${(S.focus||[]).includes(f[0])?'on':''}" data-foc="${f[0]}">${f[1]}</button>`).join('');
   $('jump').innerHTML=[0,1,2,3].map(w=>`<button class="${Math.floor(S.pos/5)%4===w?'btn':'ghost'}" data-wk="${w}">Week ${w+1}</button>`).join('');
   $('skipTo')&&($('skipTo').onclick=()=>setWeek(Math.floor(S.pos/5)+wo));
   $('backBtn')&&($('backBtn').onclick=()=>{view=null;wo=0;render()});
@@ -375,7 +403,7 @@ function render(){
   const done=new Set(S.history.map(h=>dayKey(h.date)));let c=0;
   $('week').innerHTML=['M','T','W','T','F','S','S'].map((l,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const k=dayKey(x),dn=done.has(k);if(dn)c++;return `<button class="day ${dn?'done':''} ${k===dayKey(now)?'today':''} ${i===dayIdx()?'pick':''}" ${i<5?`data-day="${i}"`:''} style="font:inherit;font-size:12px;color:inherit;min-height:0;padding:8px 0;border-radius:12px">${l}<br>${x.getDate()}<i></i></button>`}).join('');
   $('wkcount').textContent=c+' of 5 done';
-  $('lineupMeta').textContent=p.rest+'s rest between sets';
+  $('lineupMeta').textContent=restFor(p.rest)+'s rest · '+GOALS.find(g=>g[0]===goal())[1];
   $('lineup').innerHTML=d[2].map(([id,s,r],i)=>{const x=rx(id,s,r);return `<div class="row"><div class="n">${i+1}</div><div class="t"><b>${esc(EX[id][0])}</b><span class="muted small">${x.sets} sets × ${esc(x.reps)}${S.last[id]?` · last ${S.last[id].w} ${S.units}`:''}</span></div><button class="lvb lv${x.lv}" data-cyc="${id}" aria-label="Change level for ${esc(EX[id][0])}">${LV[x.lv]}</button></div>`}).join('');
   // programs
   $('progs').innerHTML=PROGS.map(x=>`<div class="prog ${x.id===S.prog?'cur':''}"><div class="band" style="background:${x.color}"></div><h3>${esc(x.name)}</h3><div class="chips"><span class="chip">${x.level}</span><span class="chip">${esc(x.gear)}</span><span class="chip">5 days a week</span><span class="chip">4-week cycle</span></div><p style="margin:4px 0">${esc(x.blurb)}</p><div class="muted small">${x.days.map(d=>esc(d[0])).join(' · ')}</div>${x.id===S.prog?'<button class="ghost" disabled>Current program</button>':`<button class="btn" data-p="${x.id}">Start ${esc(x.name)}</button>`}</div>`).join('');
@@ -415,7 +443,7 @@ const beep=(f=880,ms=160)=>{if(!S.sound)return;try{ac=ac||new (window.AudioConte
 function buildSteps(){
   const p=prog(),d=today(),steps=[];
   WARM.forEach(([id,r])=>steps.push({k:'warm',id,r,t:parseInt(r)}));
-  d[2].forEach(([id,s,r0],ei)=>{const x=rx(id,s,r0),n=x.sets,r=x.reps;for(let i=1;i<=n;i++){steps.push({k:'work',id,r,set:i,of:n,timed:/s$/.test(r),t:/s$/.test(r)?parseInt(r):0});if(!(ei===d[2].length-1&&i===n))steps.push({k:'rest',t:p.rest})}});
+  d[2].forEach(([id,s,r0],ei)=>{const x=rx(id,s,r0),n=x.sets,r=x.reps;for(let i=1;i<=n;i++){steps.push({k:'work',id,r,set:i,of:n,timed:/s$/.test(r),t:/s$/.test(r)?parseInt(r):0});if(!(ei===d[2].length-1&&i===n))steps.push({k:'rest',t:restFor(p.rest)})}});
   return steps;
 }
 let tick=null;
