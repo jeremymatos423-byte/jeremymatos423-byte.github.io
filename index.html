@@ -180,7 +180,7 @@ nav.tabs svg{width:24px;height:24px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const VID={"gsq": "-utXQMqTuVA", "rdl": "KN5vN3JskqI", "rlunge": "-HjB2x75haE", "bss": "_ggvauveEuk", "hthrust": "N4JVnHFOq50", "gbridge": "KI6fjDqGZh4", "kback": "VSgMyiOu0uE", "abd": "4qr26RNU3EQ", "stepup": "9ZknEYboBOQ", "bsquat": "2bU_MX0S76Q", "dl": "4i6RTcFhrKc", "bench": "rT7DgCr-3pg", "dbbench": "J-gWN5hYwRU", "incdb": "sh5ZsRpEZCw", "pushup": "mECzqUIDWfU", "ohp": "a81SaIpjGlA", "dbohp": "WKEl69bIGus", "latr": "XPPfnSEATJA", "row": "l64i5zVjCu0", "dbrow": "ZRSGpBUVcNw", "latpd": "SALxEARiMkw", "pullup": "wKYxDHAWmnY", "facepull": "eTCBSFlCJ_s", "curl": "ykJmrZ5v0Oo", "hcurl": "3nqezx8BEv0", "tri": "-Vyt2QdsR7E", "dips": "WVeZDBhZwLA", "plank": "mH5Sfb_KTGg", "dbug": "bxn9FBrt4-A", "sideplank": "3VGCNAqvdUQ", "rtwist": "nhFynCkYtD4", "legr": "SuIxXbKnwx4", "mclimb": "gW-q50V6Z_0", "kbs": "yHxcTn1UeAc", "burpee": "fZx6nxKMq4E", "jjack": "7L-5wpilwv4", "wgs": "-CiWQ2IvY34", "armc": "hne3nHGXPRM", "bwsq": "ZLJBfYF_oO0"};
+const VID={"gsq": "-utXQMqTuVA", "rdl": "KN5vN3JskqI", "rlunge": "-HjB2x75haE", "bss": "_ggvauveEuk", "hthrust": "N4JVnHFOq50", "gbridge": "KI6fjDqGZh4", "kback": "VSgMyiOu0uE", "abd": "4qr26RNU3EQ", "stepup": "9ZknEYboBOQ", "bsquat": "2bU_MX0S76Q", "dl": "4i6RTcFhrKc", "bench": "rT7DgCr-3pg", "dbbench": "J-gWN5hYwRU", "incdb": "sh5ZsRpEZCw", "pushup": "mECzqUIDWfU", "ohp": "a81SaIpjGlA", "dbohp": "WKEl69bIGus", "latr": "XPPfnSEATJA", "row": "l64i5zVjCu0", "dbrow": "ZRSGpBUVcNw", "latpd": "SALxEARiMkw", "pullup": "wKYxDHAWmnY", "facepull": "eTCBSFlCJ_s", "curl": "ykJmrZ5v0Oo", "hcurl": "3nqezx8BEv0", "tri": "-Vyt2QdsR7E", "dips": "WVeZDBhZwLA", "plank": "mH5Sfb_KTGg", "dbug": "bxn9FBrt4-A", "sideplank": "3VGCNAqvdUQ", "rtwist": "nhFynCkYtD4", "legr": "SuIxXbKnwx4", "mclimb": "gW-q50V6Z_0", "kbs": "yHxcTn1UeAc", "burpee": "fZx6nxKMq4E", "jjack": "7L-5wpilwv4", "wgs": "-CiWQ2IvY34", "armc": "hne3nHGXPRM", "bwsq": "ZLJBfYF_oO0", "dbsplit": "5VG4UnfA7Bk", "sldl": "IKstZgIiKQk", "wlunge": "I34ysEkPK7w", "sidesq": "Bk0WJn2W0M0", "slht": "kpkg8r7dex4", "frog": "L0nEfiTMTBI", "donkey": "SJ1Xuz9D-ZQ", "clam": "InAOx0qA9EE", "fsq": "AtKEDPNuiC0", "sumo": "fKrujxCPRKI", "floor": "T0Y3OBF1bNI", "dpush": "9yoySai9DuI", "arnold": "fFyrgCWTIaI", "uprow": "ZqRsjvdv2Gg", "rfly": "D5_zfFhfyzE", "krow": "k5BC9d6pR3A", "scrow": "EU7bOadUsNI", "pcurl": "TlbCmLfEpz4", "skull": "jO2Jl9eZpXk", "hollow": "EsnM8eBtazU", "bicycle": "VaL7XWK3MVE"};
 const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' proper form tutorial');
 const vid=id=>`<div class="vbox"><button class="vid" data-play="${id}">▶ Watch form video</button></div>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -226,6 +226,28 @@ const EX={
  wgs:["World's greatest stretch",'Warm-up',['Lunge, elbow to instep','Rotate arm to sky','Switch sides']],
  armc:['Arm circles','Warm-up',['Small to big circles','Both directions']],
  bwsq:['Bodyweight squat','Warm-up',['Easy tempo, full depth']],
+ dbsplit:['Dumbbell split squat','Legs',['Staggered stance, weights at sides','Drop straight down','Front knee over mid-foot','Drive up through front heel']],
+ sldl:['Single-leg RDL','Legs',['Weight in opposite hand','Hinge, back leg reaches back','Hips stay square','Squeeze glute to stand']],
+ wlunge:['Walking lunge','Legs',['Long step forward','Back knee nearly touches','Push through front heel','Step through to next rep']],
+ sidesq:['Lateral lunge','Legs',['Big step to the side','Sit hips back on that leg','Other leg stays straight','Push back to center']],
+ slht:['Single-leg hip thrust','Glutes',['Upper back on bench','One foot planted, other leg up','Drive hips up with glute','Keep hips level']],
+ frog:['Frog pump','Glutes',['Soles of feet together','Knees out wide','Tuck pelvis, thrust up','Squeeze hard at top']],
+ donkey:['Donkey kick','Glutes',['On hands and knees','Kick heel up to ceiling','Keep knee bent 90 degrees','No lower-back arch']],
+ clam:['Banded clamshell','Glutes',['Lie on side, band above knees','Feet together','Open top knee','Do not roll hips back']],
+ fsq:['Front squat','Legs',['Bar on front of shoulders, elbows high','Stay upright','Sit straight down','Drive up, elbows stay up']],
+ sumo:['Sumo deadlift','Legs',['Wide stance, toes out','Grip inside knees','Push knees out, chest up','Push the floor away']],
+ floor:['Dumbbell floor press','Chest',['Lie on floor, knees bent','Elbows about 45 degrees','Pause elbows on floor','Press up and squeeze']],
+ dpush:['Decline push-up','Chest',['Feet on a bench','Body in one line','Lower chest to floor','Press away']],
+ arnold:['Arnold press','Shoulders',['Start palms facing you','Rotate palms out as you press','Lock out overhead','Reverse on the way down']],
+ uprow:['Dumbbell upright row','Shoulders',['Weights in front of thighs','Pull up, elbows lead','Stop at chest height','Slow lower']],
+ rfly:['Reverse fly','Shoulders',['Hinge forward, flat back','Slight bend in elbows','Raise arms out to sides','Squeeze shoulder blades']],
+ krow:['Bent-over kettlebell row','Back',['Hinge to 45 degrees','Pull to lower ribs','Squeeze at top','Control down']],
+ scrow:['Seated cable row','Back',['Chest tall, slight knee bend','Pull handle to stomach','Squeeze shoulder blades','Arms extend fully']],
+ pcurl:['Preacher curl','Arms',['Arm on the pad','Curl up all the way','Squeeze at top','Slow lowering']],
+ skull:['Dumbbell skull crusher','Arms',['Lie on bench, weights up','Bend elbows to lower by head','Upper arms stay still','Extend fully']],
+ hollow:['Hollow hold','Core',['Lower back pressed down','Arms and legs extended','Shoulders off floor','Hold, breathe']],
+ bicycle:['Bicycle crunch','Core',['Hands by head, not pulling','Elbow toward opposite knee','Other leg extends','Slow and controlled']],
+
 };
 const WARM=[['jjack','40s'],['wgs','40s'],['armc','30s'],['bwsq','40s']];
 
@@ -277,7 +299,10 @@ let wo=0;const curWeek=()=>(Math.floor(S.pos/5)+wo)%4+1;
 const setsFor=(sets)=>curWeek()===3||curWeek()===4?sets+ (curWeek()===4?0:1):sets; // wk3 adds a set
 const weekNote=()=>['Learn the moves. Leave 2-3 reps in the tank.','Add weight where last week felt easy.','Volume week: one extra set on every move.','Heavy week: go heavier, 1-2 reps left in the tank.'][curWeek()-1];
 let view=null;const dayIdx=()=>view??(wo?0:S.pos%5);
-const today=()=>{const p=prog();return p.days[dayIdx()]};
+const SWAP={"gsq": "dbsplit", "rdl": "sldl", "rlunge": "wlunge", "bss": "sidesq", "hthrust": "slht", "gbridge": "frog", "kback": "donkey", "abd": "clam", "stepup": "gsq", "bsquat": "fsq", "dl": "sumo", "bench": "dbbench", "dbbench": "floor", "incdb": "dpush", "pushup": "dpush", "ohp": "dbohp", "dbohp": "arnold", "latr": "uprow", "row": "dbrow", "dbrow": "krow", "latpd": "scrow", "pullup": "latpd", "facepull": "rfly", "curl": "pcurl", "hcurl": "curl", "tri": "skull", "dips": "tri", "plank": "hollow", "dbug": "bicycle", "sideplank": "rtwist", "rtwist": "bicycle", "legr": "dbug", "mclimb": "burpee", "kbs": "burpee", "burpee": "mclimb"};
+const blockB=()=>curWeek()>=3;
+const moves=day=>{if(!blockB())return day[2];const out=[],used=new Set();for(const m of day[2]){let id=SWAP[m[0]]||m[0];if(used.has(id)||!EX[id])id=m[0];used.add(id);out.push([id,m[1],m[2]])}return out};
+const today=()=>{const p=prog(),d=p.days[dayIdx()];return [d[0],d[1],moves(d)]};
 
 function streak(){
   const days=new Set(S.history.map(h=>dayKey(h.date)));let n=0;const d=new Date();
@@ -312,7 +337,7 @@ function render(){
   const mins=Math.round(d[2].reduce((a,[id,s,r])=>a+setsFor(s)*(/s$/.test(r)?parseInt(r)+p.rest:45+p.rest),0)/60)+4;
   $('hero').innerHTML=`<svg class="bg" width="220" height="220" viewBox="0 0 26 26"><rect x="1" y="9" width="4" height="8" fill="#fff"/><rect x="5" y="6" width="4" height="14" fill="#fff"/><rect x="9" y="12" width="8" height="2" fill="#fff"/><rect x="17" y="6" width="4" height="14" fill="#fff"/><rect x="21" y="9" width="4" height="8" fill="#fff"/></svg>
    <div class="tag">${esc(p.name)} · Week ${curWeek()} · ${WD[dayIdx()]}${wo||(view!==null&&view!==S.pos%5)?' · Preview':''}</div><h2>${esc(d[0])}</h2>
-   <div class="muted small" style="color:#d9c3bd">${esc(weekNote())}</div>
+   <div class="muted small" style="color:#d9c3bd">${blockB()?'Block B: new exercise variations, same muscles. ':'Block A. '}${esc(weekNote())}</div>
    <div class="meta"><span class="pill">${esc(d[1])}</span><span class="pill">~${mins} min</span><span class="pill">${d[2].length} moves</span><span class="pill">${esc(p.gear)}</span></div>
    ${wo?`<button class="btn" id="backBtn">Back to this week</button>`:`<button class="btn" id="startBtn">${view!==null&&view!==S.pos%5?'Do this workout now':'Start workout'}</button>${view!==null&&view!==S.pos%5?'<button class="ghost" id="backBtn" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.25)">Back to today\'s workout</button>':''}`}`;
   $('startBtn')&&($('startBtn').onclick=start);
