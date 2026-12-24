@@ -131,6 +131,7 @@ textarea{width:100%;min-height:90px;font:13px monospace;border:2px solid var(--l
 <section class="view" id="v-settings">
   <div class="sec"><h3>Settings</h3></div>
   <div class="set">
+    <div class="row" style="display:block"><b>Workout music</b><p class="muted small" style="margin:4px 0 8px">Paste a Spotify or YouTube playlist link. Then tap the music button during a workout to play it inside Forge.</p><input class="search" id="mlink" placeholder="https://open.spotify.com/playlist/..." aria-label="Playlist link" style="margin:0"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="msave">Save playlist</button><button class="ghost" id="mclear">Clear</button></div><p class="small muted" id="mmsg" style="margin:8px 0 0"></p></div>
     <div class="row" style="display:block"><b>Your goal</b><p class="muted small" style="margin:4px 0 0">No account needed. Everything saves on this phone.</p><div class="lvpick" id="goals"></div><p class="small muted" id="goalmsg" style="margin:8px 0 0"></p></div>
     <div class="row" style="display:block"><b>Focus areas</b><p class="muted small" style="margin:4px 0 0">Pick the muscles you always want trained. On leg days a quad, calf, hamstring or glute move gets added; on upper days chest, back, shoulders or arms; core goes on every day.</p><div class="lvpick" id="focus"></div></div>
     <div class="row" style="display:block"><b>Training level and week</b><p class="muted small" style="margin:4px 0 10px">Already train? Skip ahead. Week 1 learns the moves, week 2 adds weight, week 3 adds volume with new exercises, week 4 goes heavy.</p><div id="jump" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><p class="small muted" id="jumpmsg"></p></div>
@@ -160,6 +161,7 @@ nav.tabs svg{width:24px;height:24px}
 .ptop button{background:rgba(255,255,255,.1);color:#fff}
 .prog-line{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin:12px 0 0;overflow:hidden}
 .prog-line span{display:block;height:100%;background:var(--red);transition:width .3s}
+.mdrawer{margin-top:10px;background:rgba(255,255,255,.06);border-radius:16px;padding:10px}.mdrawer iframe{width:100%;border:0;border-radius:12px;display:block}.mdrawer .apps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mdrawer .apps a{flex:1;min-width:0;text-align:center;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:13px;font-weight:600}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px;max-width:520px;width:100%;margin:0 auto}
 .phase{font-size:14px;font-weight:700;color:#ff9d8f}
 .stage h2{font-size:clamp(30px,8vw,44px);font-weight:900}
@@ -178,7 +180,8 @@ nav.tabs svg{width:24px;height:24px}
 .vid{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin:10px auto 0;font-size:14px}
 </style>
 <div class="player" id="player" role="dialog" aria-label="Workout player">
-  <div class="ptop"><button id="quit">End</button><span class="small" id="pcount"></span><button id="skip">Skip</button></div>
+  <div class="ptop"><button id="quit">End</button><span class="small" id="pcount"></span><span style="display:flex;gap:8px"><button id="mus" aria-label="Music">♫</button><button id="skip">Skip</button></span></div>
+  <div id="mdrawer" class="mdrawer" hidden></div>
   <div class="prog-line"><span id="pbar"></span></div>
   <div class="stage" id="stage"></div>
 </div>
@@ -361,6 +364,18 @@ $('lineup').onclick=e=>{const b=e.target.closest('[data-cyc]');if(!b)return;cons
 $('lib').addEventListener('click',e=>{const b=e.target.closest('[data-lvset]');if(!b)return;e.preventDefault();const open=[...document.querySelectorAll('#lib details[open] [data-lvset]')].map(x=>x.dataset.lvset);setLv(b.dataset.lvset,+b.dataset.l);open.forEach(id=>{const el=document.querySelector(`#lib [data-lvset="${id}"]`);el&&el.closest('details').setAttribute('open','')})});
 $('goals').onclick=e=>{const b=e.target.closest('[data-goal]');if(!b)return;S.goal=b.dataset.goal;save();render()};
 $('focus').onclick=e=>{const b=e.target.closest('[data-foc]');if(!b)return;const f=b.dataset.foc;S.focus=S.focus||[];S.focus=S.focus.includes(f)?S.focus.filter(x=>x!==f):[...S.focus,f];save();render()};
+
+const musicEmbed=u=>{try{const x=new URL(u.trim());const h=x.hostname.replace(/^www\.|^m\./,'');
+ if(h==='open.spotify.com'){const m=x.pathname.match(/\/(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/);if(m)return {src:`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,h:m[1]==='track'?152:352,kind:'Spotify'}}
+ if(h==='youtube.com'||h==='music.youtube.com'||h==='youtu.be'){const list=x.searchParams.get('list');if(list)return {src:`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}&playsinline=1`,h:200,kind:'YouTube'};const v=h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v');if(v)return {src:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?playsinline=1`,h:200,kind:'YouTube'}}
+ }catch(e){}return null};
+let mOpen=false;
+const drawMusic=()=>{const d=$('mdrawer');if(!mOpen){d.hidden=true;return}d.hidden=false;if(d.dataset.src===(S.music||'')&&d.innerHTML)return;d.dataset.src=S.music||'';const e=S.music&&musicEmbed(S.music);
+ d.innerHTML=(e?`<iframe src="${e.src}" height="${e.h}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Workout music"></iframe>`:`<p class="small" style="margin:4px 0;color:#d9c3bd">No playlist saved yet. Add one in Settings, or open your music app. It keeps playing while you use Forge.</p>`)+`<div class="apps"><a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com" target="_blank" rel="noopener">Apple Music</a><a href="https://music.youtube.com" target="_blank" rel="noopener">YT Music</a></div>`};
+$('mus').onclick=()=>{mOpen=!mOpen;drawMusic()};
+$('msave').onclick=()=>{const v=$('mlink').value.trim();if(!v){$('mmsg').textContent='Paste a link first.';return}const e=musicEmbed(v);if(!e){$('mmsg').textContent="That doesn't look like a Spotify or YouTube playlist link.";return}S.music=v;save();$('mmsg').textContent=e.kind+' playlist saved. Tap ♫ during a workout to play it.'};
+$('mclear').onclick=()=>{S.music='';$('mlink').value='';save();$('mmsg').textContent='Playlist cleared.'};
+try{$('mlink').value=S.music||''}catch(e){}
 $('plan').onclick=pick;$('week').onclick=e=>{wo=0;pick(e)};
 $('wkPrev').onclick=()=>{if(wo>0){wo--;view=null;render()}};$('wkNext').onclick=()=>{if(wo<3){wo++;view=null;render()}};
 const ICONS={
